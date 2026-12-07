@@ -33,7 +33,11 @@ export default function LanguagePanel() {
 		const listItems = [];
 
 		Object.entries(translations).forEach(([key, value]) => {
-			if (value.editLink && value.postTitle) {
+			if ("" === value.postTitle.trim()) {
+				value.postTitle = __("(no title)", "bogo");
+			}
+
+			if (value.editLink) {
 				listItems.push(
 					<li key={key}>
 						<ExternalLink href={value.editLink}>{value.postTitle}</ExternalLink>
@@ -41,7 +45,7 @@ export default function LanguagePanel() {
 						<em>{getLanguage(key)}</em>
 					</li>,
 				);
-			} else if (value.postTitle) {
+			} else {
 				listItems.push(
 					<li key={key}>
 						{value.postTitle}

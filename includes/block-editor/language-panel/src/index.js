@@ -2,7 +2,7 @@ import { registerPlugin } from "@wordpress/plugins";
 import { addQueryArgs, hasQueryArg } from "@wordpress/url";
 import apiFetch from "@wordpress/api-fetch";
 
-import render from "./render";
+import render from "./render.js";
 
 registerPlugin("bogo-language-panel", {
 	render,

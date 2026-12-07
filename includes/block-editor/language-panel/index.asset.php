@@ -1,6 +1,4 @@
-<?php
-
-return array(
+<?php return array(
 	'dependencies' => array(
 		'react-jsx-runtime',
 		'wp-api-fetch',
@@ -10,7 +8,7 @@ return array(
 		'wp-element',
 		'wp-i18n',
 		'wp-plugins',
-		'wp-url',
+		'wp-url'
 	),
 	'version' => BOGO_VERSION,
 );
