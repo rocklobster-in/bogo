@@ -22,10 +22,12 @@
     "build:panel": "wp-scripts build includes/block-editor/language-panel/src/index.js --output-path=includes/block-editor/language-panel",
     "start:switcher": "wp-scripts start includes/block-editor/language-switcher/src/index.js --output-path=includes/block-editor/language-switcher",
     "build:switcher": "wp-scripts build includes/block-editor/language-switcher/src/index.js --output-path=includes/block-editor/language-switcher",
-    "packages-update": "wp-scripts packages-update"
+    "packages-update": "wp-scripts packages-update",
+    "format": "prettier . --write"
   },
   "devDependencies": {
-    "@wordpress/scripts": "^37.3.0"
+    "@wordpress/scripts": "^37.3.0",
+    "prettier": "3.10.2"
   },
   "dependencies": {
     "@wordpress/icons": "^15.4.0"
