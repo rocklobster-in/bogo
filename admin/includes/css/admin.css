@@ -73,7 +73,7 @@ fieldset.bogo-locale-options label.bogo-locale-option input[type="checkbox"] {
 #bogo-language-packs td.status li.page-count a::before {
 	font: normal 20px/1 dashicons;
 	color: #82878c;
-	content: '\f159';
+	content: "\f159";
 	display: inline-block;
 	vertical-align: top;
 	padding-right: 4px;
@@ -81,11 +81,11 @@ fieldset.bogo-locale-options label.bogo-locale-option input[type="checkbox"] {
 }
 
 #bogo-language-packs td.status li.post-count a::before {
-	content: '\f109';
+	content: "\f109";
 }
 
 #bogo-language-packs td.status li.page-count a::before {
-	content: '\f105';
+	content: "\f105";
 }
 
 /* Terms Translation */

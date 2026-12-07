@@ -3,7 +3,6 @@ How to contribute to Bogo
 
 Thank you for considering contributing to Bogo. This document explains how you can contribute to the project. We ask all contributors to read through this first.
 
-
 Contributing by reporting issues
 --------------------------------
 
@@ -17,7 +16,6 @@ In any case, prior to reporting an issue, please double-check if the issue is ca
 
 Receiving reports of issues that have little to do with the plugin negatively impacts the motivation of the developers. If you are uncertain, posting to the [support forum](https://wordpress.org/support/plugin/bogo/) is advised.
 
-
 Contributing by helping other users
 -----------------------------------
 
@@ -27,7 +25,6 @@ Everyday, a lot of users come to the [official support forum](https://wordpress.
 
 Also, asking good questions in the public forum provides a great contribution. To properly ask a question, you are advised to read through the [forum guidelines](https://wordpress.org/support/welcome/) before posting.
 
-
 Contributing with translation
 -----------------------------
 
@@ -35,12 +32,10 @@ More than half of our users are non-English speakers who use the plugin in their
 
 We use [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/bogo/) (GlotPress) to manage translations for the Bogo plugin. This is a collaborative translation platform in which thousands of volunteer translators participate.
 
-
 Contributing with financial donations
 -------------------------------------
 
 You can contribute to the open source project even if you have no technical knowledge. We are asking for [donations](https://contactform7.com/donate/) to help developers sustain the development and support of the plugin.
-
 
 Contributing by respecting intellectual property rights
 -------------------------------------------------------
