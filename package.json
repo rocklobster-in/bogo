@@ -2,7 +2,18 @@
   "name": "bogo",
   "version": "4.0.0",
   "description": "A straight-forward multilingual plugin. No more double-digit custom DB tables or hidden HTML comments that could cause you headaches later on.",
+  "author": "takayukister",
+  "license": "GPL-2.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/takayukister/bogo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/takayukister/bogo/issues"
+  },
+  "homepage": "https://github.com/takayukister/bogo#readme",
   "private": true,
+  "type": "module",
   "scripts": {
     "build:all": "npm run build:admin && npm run build:panel && npm run build:switcher",
     "start:admin": "wp-scripts start admin/includes/js/src/index.js --output-path=admin/includes/js",
@@ -13,16 +24,6 @@
     "build:switcher": "wp-scripts build includes/block-editor/language-switcher/src/index.js --output-path=includes/block-editor/language-switcher",
     "packages-update": "wp-scripts packages-update"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/takayukister/bogo.git"
-  },
-  "author": "takayukister",
-  "license": "GPL-2.0-only",
-  "bugs": {
-    "url": "https://github.com/takayukister/bogo/issues"
-  },
-  "homepage": "https://github.com/takayukister/bogo#readme",
   "devDependencies": {
     "@wordpress/scripts": "^37.3.0"
   },
