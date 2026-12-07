@@ -7,12 +7,12 @@
  * Author URI: https://github.com/rocklobster-in/
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Version: 3.9.3
- * Requires at least: 6.7
- * Requires PHP: 7.4
+ * Version: 4.0.0-dev
+ * Requires at least: 7.2
+ * Requires PHP: 8.3
  */
 
-define( 'BOGO_VERSION', '3.9.3' );
+define( 'BOGO_VERSION', '4.0.0-dev' );
 
 define( 'BOGO_PLUGIN', __FILE__ );
 
