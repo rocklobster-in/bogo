@@ -1,5 +1,7 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 add_filter( 'wp_kses_allowed_html', 'bogo_kses_allowed_html', 10, 2 );
 
 /**

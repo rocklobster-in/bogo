@@ -1,5 +1,7 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 add_action( 'rest_api_init', 'bogo_rest_api_init', 10, 0 );
 
 function bogo_rest_api_init() {

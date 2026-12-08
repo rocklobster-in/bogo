@@ -1,5 +1,7 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 require_once( ABSPATH . 'wp-admin/includes/class-walker-nav-menu-edit.php' );
 
 class Bogo_Walker_Nav_Menu_Edit extends Walker_Nav_Menu_Edit {

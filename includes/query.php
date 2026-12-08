@@ -1,5 +1,7 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 add_action( 'parse_query', 'bogo_parse_query', 10, 1 );
 
 function bogo_parse_query( $query ) {

@@ -1,5 +1,7 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 add_filter( 'wp_get_nav_menu_items', 'bogo_get_nav_menu_items', 10, 3 );
 
 function bogo_get_nav_menu_items( $items, $menu, $args ) {

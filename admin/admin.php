@@ -1,5 +1,7 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 require_once BOGO_PLUGIN_DIR . '/admin/includes/user.php';
 require_once BOGO_PLUGIN_DIR . '/admin/includes/post.php';
 require_once BOGO_PLUGIN_DIR . '/admin/includes/nav-menu.php';

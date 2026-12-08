@@ -1,5 +1,7 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 add_filter( 'post_link', 'bogo_post_link', 10, 3 );
 
 function bogo_post_link( $permalink, $post, $leavename ) {

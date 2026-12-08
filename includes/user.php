@@ -1,5 +1,7 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 /* Toolbar (Admin Bar) */
 
 add_action( 'admin_bar_menu', 'bogo_admin_bar_init', 0, 1 );

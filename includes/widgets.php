@@ -1,5 +1,7 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 /* Language Switcher Widget */
 
 add_action( 'widgets_init', 'bogo_widgets_init', 10, 0 );
