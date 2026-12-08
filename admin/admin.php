@@ -196,7 +196,7 @@ function bogo_set_screen_options( $result, $option, $value ) {
 }
 
 function bogo_load_tools_page() {
-	require_once( ABSPATH . 'wp-admin/includes/translation-install.php' );
+	require_once ABSPATH . 'wp-admin/includes/translation-install.php';
 
 	$action = $_GET['action'] ?? '';
 	$locale = $_GET['locale'] ?? null;
