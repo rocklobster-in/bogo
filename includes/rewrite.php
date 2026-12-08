@@ -1,5 +1,7 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 add_action( 'init', 'bogo_add_rewrite_tags', 10, 0 );
 
 function bogo_add_rewrite_tags() {

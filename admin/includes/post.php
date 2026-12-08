@@ -1,5 +1,7 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 /* Posts List Table */
 
 add_filter( 'manage_pages_columns', 'bogo_pages_columns', 10, 1 );

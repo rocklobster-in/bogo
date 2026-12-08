@@ -1,5 +1,7 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 function bogo_language_switcher( $args = '' ) {
 	$args = wp_parse_args( $args, array(
 		'echo' => false,

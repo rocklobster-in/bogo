@@ -1,5 +1,7 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 add_filter( 'bloginfo', 'bogo_bloginfo_filter', 10, 2 );
 
 function bogo_bloginfo_filter( $output, $show ) {

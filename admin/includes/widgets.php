@@ -1,5 +1,7 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 add_action( 'in_widget_form', 'bogo_in_widget_form', 10, 3 );
 
 function bogo_in_widget_form( $widget, $return, $instance ) {

@@ -1,5 +1,7 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 function bogo_get_prop( $prop ) {
 	$option = get_option( 'bogo' );
 

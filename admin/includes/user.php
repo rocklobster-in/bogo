@@ -1,5 +1,7 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 add_action( 'personal_options_update', 'bogo_update_user_option', 10, 1 );
 add_action( 'edit_user_profile_update', 'bogo_update_user_option', 10, 1 );
 

@@ -12,6 +12,8 @@
  * Requires PHP: 8.3
  */
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 define( 'BOGO_VERSION', '4.0.0-dev' );
 
 define( 'BOGO_PLUGIN', __FILE__ );

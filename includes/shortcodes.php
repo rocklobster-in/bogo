@@ -1,5 +1,7 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 add_shortcode( 'bogo', 'bogo_shortcode_callback' );
 
 function bogo_shortcode_callback( $atts, $content, $shortcode_tag ) {
