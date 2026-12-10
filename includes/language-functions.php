@@ -391,7 +391,10 @@ function bogo_get_default_locale() {
 	}
 
 	if ( is_multisite() ) {
-		if ( wp_installing() or false === $ms_locale = get_option( 'WPLANG' ) ) {
+		if (
+			wp_installing() or
+			false === $ms_locale = get_option( 'WPLANG' )
+		) {
 			$ms_locale = get_site_option( 'WPLANG' );
 		}
 
@@ -420,8 +423,6 @@ function bogo_get_default_locale() {
  * @param string $locale Locale code.
  */
 function bogo_is_default_locale( $locale ) {
-	$default_locale = bogo_get_default_locale();
-
 	return ! empty( $locale ) && $locale === bogo_get_default_locale();
 }
 
