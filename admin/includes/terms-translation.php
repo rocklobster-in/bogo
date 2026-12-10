@@ -9,14 +9,28 @@ if ( ! class_exists( 'WP_List_Table' ) ) {
 class Bogo_Terms_Translation_List_Table extends WP_List_Table {
 	private $locale_to_edit = null;
 
-	public static function define_columns() {
-		$columns = array(
+	private static $instance;
+
+	public static function get_instance() {
+		self::$instance ??= new self();
+
+		return self::$instance;
+	}
+
+	private function __construct() {
+		parent::__construct( array(
+			'singular' => 'term',
+			'plural' => 'terms',
+			'ajax' => false,
+		) );
+	}
+
+	public function get_columns() {
+		return array(
 			'original' => __( 'Original', 'bogo' ),
 			'translation' => __( 'Translation', 'bogo' ),
 			'context' => __( 'Context', 'bogo' ),
 		);
-
-		return $columns;
 	}
 
 	public function prepare_items() {
@@ -69,10 +83,6 @@ class Bogo_Terms_Translation_List_Table extends WP_List_Table {
 			'total_pages' => $total_pages,
 			'per_page' => $per_page,
 		) );
-	}
-
-	public function get_columns() {
-		return get_column_headers( get_current_screen() );
 	}
 
 	public function column_original( $item ) {
