@@ -284,7 +284,7 @@ class Bogo_Language_Packs_List_Table extends WP_List_Table {
 			$actions['meet'] = $this->meet_the_team_link( $item );
 		}
 
-		return $this->row_actions( $actions );
+		return $this->row_actions( $actions, $item->active );
 	}
 
 	private function action_link( $item, $action ) {
