@@ -218,12 +218,18 @@ function bogo_load_tools_page() {
 		} else {
 			if ( wp_download_language_pack( $locale ) ) {
 				$redirect_to = add_query_arg(
-					array( 'locale' => $locale, 'message' => 'install_success' ),
+					array(
+						'locale' => $locale,
+						'message' => 'install_success',
+					),
 					menu_page_url( 'bogo', false )
 				);
 			} else {
 				$redirect_to = add_query_arg(
-					array( 'locale' => $locale, 'message' => 'install_failed' ),
+					array(
+						'locale' => $locale,
+						'message' => 'install_failed',
+					),
 					menu_page_url( 'bogo', false )
 				);
 			}
@@ -250,12 +256,18 @@ function bogo_load_tools_page() {
 		} else {
 			if ( bogo_delete_language_pack( $locale ) ) {
 				$redirect_to = add_query_arg(
-					array( 'locale' => $locale, 'message' => 'delete_success' ),
+					array(
+						'locale' => $locale,
+						'message' => 'delete_success',
+					),
 					menu_page_url( 'bogo', false )
 				);
 			} else {
 				$redirect_to = add_query_arg(
-					array( 'locale' => $locale, 'message' => 'delete_failed' ),
+					array(
+						'locale' => $locale,
+						'message' => 'delete_failed',
+					),
 					menu_page_url( 'bogo', false )
 				);
 			}
@@ -278,12 +290,18 @@ function bogo_load_tools_page() {
 
 		if ( update_option( 'WPLANG', $locale ) ) {
 			$redirect_to = add_query_arg(
-				array( 'locale' => $locale, 'message' => 'promote_success' ),
+				array(
+					'locale' => $locale,
+					'message' => 'promote_success',
+				),
 				menu_page_url( 'bogo', false )
 			);
 		} else {
 			$redirect_to = add_query_arg(
-				array( 'locale' => $locale, 'message' => 'promote_failed' ),
+				array(
+					'locale' => $locale,
+					'message' => 'promote_failed',
+				),
 				menu_page_url( 'bogo', false )
 			);
 		}
@@ -306,23 +324,20 @@ function bogo_load_tools_page() {
 		if ( ! bogo_is_default_locale( $locale ) and $is_active ) {
 			$redirect_to = add_query_arg(
 				array( 'locale' => $locale ),
-				menu_page_url( 'bogo-texts', false ) );
+				menu_page_url( 'bogo-texts', false )
+			);
 
 			wp_safe_redirect( $redirect_to );
 			exit();
 		}
 	}
 
-	$current_screen = get_current_screen();
-
-	add_filter( 'manage_' . $current_screen->id . '_columns',
-		array( 'Bogo_Language_Packs_List_Table', 'define_columns' ),
-		10, 1
-	);
+	// Construct a list table before get_column_headers() is called.
+	Bogo_Language_Packs_List_Table::get_instance();
 }
 
 function bogo_tools_page() {
-	$list_table = new Bogo_Language_Packs_List_Table();
+	$list_table = Bogo_Language_Packs_List_Table::get_instance();
 	$list_table->prepare_items();
 
 ?>
@@ -418,12 +433,8 @@ function bogo_load_texts_page() {
 		exit();
 
 	} else {
-		$current_screen = get_current_screen();
-
-		add_filter( 'manage_' . $current_screen->id . '_columns',
-			array( 'Bogo_Terms_Translation_List_Table', 'define_columns' ),
-			10, 1
-		);
+		// Construct a list table before get_column_headers() is called.
+		Bogo_Terms_Translation_List_Table::get_instance();
 
 		add_screen_option( 'per_page', array(
 			'default' => 20,
@@ -433,7 +444,7 @@ function bogo_load_texts_page() {
 }
 
 function bogo_texts_page() {
-	$list_table = new Bogo_Terms_Translation_List_Table();
+	$list_table = Bogo_Terms_Translation_List_Table::get_instance();
 	$list_table->prepare_items();
 
 ?>

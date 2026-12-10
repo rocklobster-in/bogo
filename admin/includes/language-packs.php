@@ -11,17 +11,31 @@ class Bogo_Language_Packs_List_Table extends WP_List_Table {
 	private $count_active = 0;
 	private $count_inactive = 0;
 
-	public static function define_columns() {
-		$columns = array(
-			'name' => __( 'Language', 'bogo' ),
-			'status' => __( 'Status', 'bogo' ),
-		);
+	private static $instance;
 
-		return $columns;
+	public static function get_instance() {
+		self::$instance ??= new self();
+
+		return self::$instance;
+	}
+
+	private function __construct() {
+		parent::__construct( array(
+			'singular' => 'language',
+			'plural' => 'languages',
+			'ajax' => false,
+		) );
 	}
 
 	public function get_columns() {
-		return get_column_headers( get_current_screen() );
+		return array(
+			'title' => __( 'Language', 'bogo' ),
+			'status' => __( 'Status', 'bogo' ),
+		);
+	}
+
+	protected function get_table_classes() {
+		return array( 'widefat', $this->_args['plural'] );
 	}
 
 	public function prepare_items() {
@@ -158,9 +172,9 @@ class Bogo_Language_Packs_List_Table extends WP_List_Table {
 		return $links;
 	}
 
-	public function column_name( $item ) {
+	public function column_title( $item ) {
 		echo sprintf(
-			'<strong>%1$s</strong> [%2$s]',
+			'<strong>%1$s</strong> %2$s',
 			esc_html( $item->language ),
 			esc_html( $item->locale )
 		);
@@ -280,7 +294,7 @@ class Bogo_Language_Packs_List_Table extends WP_List_Table {
 			$actions['meet'] = $this->meet_the_team_link( $item );
 		}
 
-		return $this->row_actions( $actions );
+		return $this->row_actions( $actions, $item->active );
 	}
 
 	private function action_link( $item, $action ) {
