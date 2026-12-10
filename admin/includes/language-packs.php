@@ -11,17 +11,27 @@ class Bogo_Language_Packs_List_Table extends WP_List_Table {
 	private $count_active = 0;
 	private $count_inactive = 0;
 
-	public static function define_columns() {
-		$columns = array(
-			'name' => __( 'Language', 'bogo' ),
-			'status' => __( 'Status', 'bogo' ),
-		);
+	private static $instance;
 
-		return $columns;
+	public static function get_instance() {
+		self::$instance ??= new self();
+
+		return self::$instance;
+	}
+
+	private function __construct() {
+		parent::__construct( array(
+			'singular' => 'language',
+			'plural' => 'languages',
+			'ajax' => false,
+		) );
 	}
 
 	public function get_columns() {
-		return get_column_headers( get_current_screen() );
+		return array(
+			'name' => __( 'Language', 'bogo' ),
+			'status' => __( 'Status', 'bogo' ),
+		);
 	}
 
 	protected function get_table_classes() {

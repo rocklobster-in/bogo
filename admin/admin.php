@@ -313,16 +313,12 @@ function bogo_load_tools_page() {
 		}
 	}
 
-	$current_screen = get_current_screen();
-
-	add_filter( 'manage_' . $current_screen->id . '_columns',
-		array( 'Bogo_Language_Packs_List_Table', 'define_columns' ),
-		10, 1
-	);
+	// Construct a list table before get_column_headers() is called.
+	Bogo_Language_Packs_List_Table::get_instance();
 }
 
 function bogo_tools_page() {
-	$list_table = new Bogo_Language_Packs_List_Table();
+	$list_table = Bogo_Language_Packs_List_Table::get_instance();
 	$list_table->prepare_items();
 
 ?>
