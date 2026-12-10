@@ -40,22 +40,22 @@ fieldset.bogo-locale-options label.bogo-locale-option input[type="checkbox"] {
 
 /* Language Packs */
 
-#bogo-language-packs td {
+#bogo-language-packs td, #bogo-language-packs tbody th {
 	box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.1) inset;
-	padding: 10px;
+	padding: 10px 9px;;
 }
 
-#bogo-language-packs td:first-child {
+#bogo-language-packs tr.active td, #bogo-language-packs tr.active th {
+    background-color: rgba(var(--wp-admin-theme-color--rgb),.08);
+}
+
+#bogo-language-packs th:first-child {
 	border-left: 0;
 	padding-left: 16px;
 }
 
-#bogo-language-packs tr.active td {
-	background-color: #f7fcfe;
-}
-
-#bogo-language-packs tr.active td:first-child {
-	border-left: 4px solid #00a0d2;
+#bogo-language-packs tr.active th:first-child {
+	border-left: 4px solid var(--wp-admin-theme-color);
 	padding-left: 12px;
 }
 
