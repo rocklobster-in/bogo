@@ -24,6 +24,10 @@ class Bogo_Language_Packs_List_Table extends WP_List_Table {
 		return get_column_headers( get_current_screen() );
 	}
 
+	protected function get_table_classes() {
+		return array( 'widefat', $this->_args['plural'] );
+	}
+
 	public function prepare_items() {
 		$this->items = array();
 
