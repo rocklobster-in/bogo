@@ -29,7 +29,7 @@ class Bogo_Language_Packs_List_Table extends WP_List_Table {
 
 	public function get_columns() {
 		return array(
-			'name' => __( 'Language', 'bogo' ),
+			'title' => __( 'Language', 'bogo' ),
 			'status' => __( 'Status', 'bogo' ),
 		);
 	}
@@ -172,9 +172,9 @@ class Bogo_Language_Packs_List_Table extends WP_List_Table {
 		return $links;
 	}
 
-	public function column_name( $item ) {
+	public function column_title( $item ) {
 		echo sprintf(
-			'<strong>%1$s</strong> [%2$s]',
+			'<strong>%1$s</strong> %2$s',
 			esc_html( $item->language ),
 			esc_html( $item->locale )
 		);
