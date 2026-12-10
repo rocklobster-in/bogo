@@ -218,12 +218,18 @@ function bogo_load_tools_page() {
 		} else {
 			if ( wp_download_language_pack( $locale ) ) {
 				$redirect_to = add_query_arg(
-					array( 'locale' => $locale, 'message' => 'install_success' ),
+					array(
+						'locale' => $locale,
+						'message' => 'install_success',
+					),
 					menu_page_url( 'bogo', false )
 				);
 			} else {
 				$redirect_to = add_query_arg(
-					array( 'locale' => $locale, 'message' => 'install_failed' ),
+					array(
+						'locale' => $locale,
+						'message' => 'install_failed',
+					),
 					menu_page_url( 'bogo', false )
 				);
 			}
@@ -250,12 +256,18 @@ function bogo_load_tools_page() {
 		} else {
 			if ( bogo_delete_language_pack( $locale ) ) {
 				$redirect_to = add_query_arg(
-					array( 'locale' => $locale, 'message' => 'delete_success' ),
+					array(
+						'locale' => $locale,
+						'message' => 'delete_success',
+					),
 					menu_page_url( 'bogo', false )
 				);
 			} else {
 				$redirect_to = add_query_arg(
-					array( 'locale' => $locale, 'message' => 'delete_failed' ),
+					array(
+						'locale' => $locale,
+						'message' => 'delete_failed',
+					),
 					menu_page_url( 'bogo', false )
 				);
 			}
@@ -278,12 +290,18 @@ function bogo_load_tools_page() {
 
 		if ( update_option( 'WPLANG', $locale ) ) {
 			$redirect_to = add_query_arg(
-				array( 'locale' => $locale, 'message' => 'promote_success' ),
+				array(
+					'locale' => $locale,
+					'message' => 'promote_success',
+				),
 				menu_page_url( 'bogo', false )
 			);
 		} else {
 			$redirect_to = add_query_arg(
-				array( 'locale' => $locale, 'message' => 'promote_failed' ),
+				array(
+					'locale' => $locale,
+					'message' => 'promote_failed',
+				),
 				menu_page_url( 'bogo', false )
 			);
 		}
@@ -306,7 +324,8 @@ function bogo_load_tools_page() {
 		if ( ! bogo_is_default_locale( $locale ) and $is_active ) {
 			$redirect_to = add_query_arg(
 				array( 'locale' => $locale ),
-				menu_page_url( 'bogo-texts', false ) );
+				menu_page_url( 'bogo-texts', false )
+			);
 
 			wp_safe_redirect( $redirect_to );
 			exit();
