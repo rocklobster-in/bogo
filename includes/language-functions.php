@@ -688,45 +688,50 @@ function bogo_get_lang_regex() {
  */
 function bogo_get_closest_locale( $locale_orig ) {
 	$locale_orig = strtolower( $locale_orig );
-	$locale_pattern = '/^([a-z]{2,3})(?:[_-]([a-z]{2})(?:[_-]([a-z0-9]+))?)?$/';
+	$locale_orig = strtr( $locale_orig, '-', '_' );
 
-	if ( ! preg_match( $locale_pattern, $locale_orig, $matches ) ) {
+	if ( ! preg_match( '/^[a-z]{2,3}(?:_[a-z0-9]+)*$/', $locale_orig ) ) {
 		return false;
 	}
 
-	$language_code = $matches[1];
-	$region_code = isset( $matches[2] ) ? $matches[2] : '';
-	$variant_code = isset( $matches[3] ) ? $matches[3] : '';
+	$available_locales = bogo_available_locales();
 
-	$locales = bogo_available_locales();
+	$orig_parts = explode( '_', $locale_orig );
 
-	if ( $variant_code and $region_code ) {
-		$locale = $language_code
-			. '_' . strtoupper( $region_code )
-			. '_' . $variant_code;
+	if ( 2 < count( $orig_parts ) ) {
+		$locale = sprintf( '%s_%s_%s',
+			$orig_parts[0],
+			strtoupper( $orig_parts[1] ),
+			$orig_parts[2]
+		);
 
-		if ( false !== array_search( $locale, $locales ) ) {
+		if ( false !== array_search( $locale, $available_locales ) ) {
 			return $locale;
 		}
 	}
 
-	if ( $region_code ) {
-		$locale = $language_code
-			. '_' . strtoupper( $region_code );
+	if ( 1 < count( $orig_parts ) ) {
+		$locale = sprintf( '%s_%s',
+			$orig_parts[0],
+			strtoupper( $orig_parts[1] )
+		);
 
-		if ( false !== array_search( $locale, $locales ) ) {
+		if ( false !== array_search( $locale, $available_locales ) ) {
 			return $locale;
 		}
 	}
 
-	$locale = $language_code;
+	$locale = $orig_parts[0];
 
-	if ( false !== array_search( $locale, $locales ) ) {
+	if ( false !== array_search( $locale, $available_locales ) ) {
 		return $locale;
 	}
 
-	if ( $matches = preg_grep( "/^{$locale}_/", $locales ) ) {
-		return array_shift( $matches );
+	// Look for another variant.
+	foreach ( $available_locales as $locale ) {
+		if ( str_starts_with( $locale, $orig_parts[0] . '_' ) ) {
+			return $locale;
+		}
 	}
 
 	return false;
