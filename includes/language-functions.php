@@ -745,44 +745,71 @@ function bogo_get_closest_locale( $locale_orig ) {
 
 
 /**
- * Returns an ordered list of language tags based on the client
+ * Returns an ordered list of locale codes based on the client
  * language preference.
  *
- * @link https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Accept-Language
+ * @since 4.0.0 Returns available locales only.
+ *
+ * @link https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept-Language
  *
  * @return array Locale codes of languages the browser accepts.
  */
 function bogo_http_accept_languages() {
-	$languages = array();
-
 	if ( ! isset( $_SERVER['HTTP_ACCEPT_LANGUAGE'] ) ) {
-		return $languages;
+		return array();
 	}
 
-	foreach ( explode( ',', $_SERVER['HTTP_ACCEPT_LANGUAGE'] ) as $lang ) {
-		$lang = trim( strtolower( $lang ) );
+	$quality_values = array_fill_keys(
+		bogo_available_locales(),
+		null
+	);
 
-		if ( preg_match( '/^([a-z-]+)(?:;q=([0-9.]+))?$/', $lang, $matches ) ) {
+	$quality_values['*'] = 0; // wildcard
+
+	$language_preference = explode(
+		',',
+		$_SERVER['HTTP_ACCEPT_LANGUAGE']
+	);
+
+	$pattern = '/^([a-z-]+|[*])(?:;q=([0-9.]+))?$/';
+
+	foreach ( $language_preference as $language ) {
+		$language = trim( strtolower( $language ) );
+
+		if ( preg_match( $pattern, $language, $matches ) ) {
 			$language_tag = $matches[1];
 			$qvalue = isset( $matches[2] ) ? 0 + $matches[2] : 1;
 
-			if (
-				preg_match( '/^([a-z]{2})(?:-([a-z]{2}))?$/', $language_tag, $matches )
-			) {
-				$language_tag = $matches[1];
-
-				if ( isset( $matches[2] ) ) {
-					$language_tag .= '_' . strtoupper( $matches[2] );
+			if ( '*' === $language_tag ) {
+				if ( $quality_values['*'] < $qvalue ) {
+					$quality_values['*'] = $qvalue;
 				}
-
-				$languages[$language_tag] = $qvalue;
+			} elseif ( $locale = bogo_get_closest_locale( $language_tag ) ) {
+				if (
+					! isset( $quality_values[$locale] ) or
+					$quality_values[$locale] < $qvalue
+				) {
+					$quality_values[$locale] = $qvalue;
+				}
 			}
 		}
 	}
 
-	natsort( $languages );
+	$result_languages = array();
 
-	return array_reverse( array_keys( $languages ) );
+	foreach ( bogo_available_locales() as $locale ) {
+		if ( isset( $quality_values[$locale] ) ) {
+			$result_languages[$locale] = $quality_values[$locale];
+		} else {
+			$result_languages[$locale] = $quality_values['*'];
+		}
+	}
+
+	$result_languages = array_filter( $result_languages );
+
+	arsort( $result_languages );
+
+	return array_keys( $result_languages );
 }
 
 
