@@ -699,32 +699,38 @@ function bogo_get_closest_locale( $locale_orig ) {
 	$orig_parts = explode( '_', $locale_orig );
 
 	if ( 2 < count( $orig_parts ) ) {
-		$locale = sprintf( '%s_%s_%s',
+		$locale_candidate = sprintf( '%s_%s_%s',
 			$orig_parts[0],
-			strtoupper( $orig_parts[1] ),
+			$orig_parts[1],
 			$orig_parts[2]
 		);
 
-		if ( false !== array_search( $locale, $available_locales ) ) {
-			return $locale;
+		foreach ( $available_locales as $locale ) {
+			if ( $locale_candidate === strtolower( $locale ) ) {
+				return $locale;
+			}
 		}
 	}
 
 	if ( 1 < count( $orig_parts ) ) {
-		$locale = sprintf( '%s_%s',
+		$locale_candidate = sprintf( '%s_%s',
 			$orig_parts[0],
-			strtoupper( $orig_parts[1] )
+			$orig_parts[1]
 		);
 
-		if ( false !== array_search( $locale, $available_locales ) ) {
-			return $locale;
+		foreach ( $available_locales as $locale ) {
+			if ( $locale_candidate === strtolower( $locale ) ) {
+				return $locale;
+			}
 		}
 	}
 
-	$locale = $orig_parts[0];
+	$locale_candidate = $orig_parts[0];
 
-	if ( false !== array_search( $locale, $available_locales ) ) {
-		return $locale;
+	foreach ( $available_locales as $locale ) {
+		if ( $locale_candidate === strtolower( $locale ) ) {
+			return $locale;
+		}
 	}
 
 	// Look for another variant.
