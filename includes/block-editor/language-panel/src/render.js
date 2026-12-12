@@ -33,7 +33,7 @@ export default function LanguagePanel() {
 		const listItems = [];
 
 		Object.entries(translations).forEach(([key, value]) => {
-			if ("" === value.postTitle.trim()) {
+			if (undefined === value.postTitle || "" === value.postTitle.trim()) {
 				value.postTitle = __("(no title)", "bogo");
 			}
 
