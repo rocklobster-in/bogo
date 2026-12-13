@@ -30,6 +30,6 @@
 		"prettier": "3.10.2"
 	},
 	"dependencies": {
-		"@wordpress/icons": "^15.4.0"
+		"@wordpress/icons": "^21.1.0"
 	}
 }
