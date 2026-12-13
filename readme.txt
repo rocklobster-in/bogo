@@ -63,6 +63,15 @@ With the default configuration, this plugin, in itself, does not:
 
 == Changelog ==
 
+= 4.0.0 =
+
+* Bumps WordPress requirement to 7.2, PHP requirement to 8.3.
+* Adds "Exit if accessed directly" logic to all PHP files.
+* Modernizes the List Table codings and styles.
+* Improves `bogo_get_closest_locale()`.
+* Improves `bogo_http_accept_languages()`.
+* Abilities API: Introduces the `bogo/get-available-languages` ability.
+
 = 3.9.3 =
 
 * Confirmed WordPress 7.1 compatibility.
@@ -80,17 +89,3 @@ With the default configuration, this plugin, in itself, does not:
 
 * Overhauls the JavaScript used in the admin screens.
 * Fixes a lot of errors that the Plugin Check plugin (PCP) has reported.
-
-= 3.8.2 =
-
-* Fixes a bug that prevents block editor from working correctly on 6.4-6.5 versions of WordPress.
-
-= 3.8.1 =
-
-* Language packs: Fixes a bug that blocks language pack deactivation.
-
-= 3.8 =
-
-* Language switcher: Updates `apiVersion` to `3` in the `block.json` file.
-* Lets `bogo_http_accept_languages()` always return an array.
-* Fixes a bug that makes it impossible to have two sticky posts or more.
