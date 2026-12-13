@@ -4,7 +4,7 @@ Tags: multilingual, localization, language, locale, admin
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://contactform7.com/donate/
-Stable tag: 3.9.2
+Stable tag: 3.9.3
 Requires PHP: 8.3
 Requires at least: 7.2
 Tested up to: 7.2
