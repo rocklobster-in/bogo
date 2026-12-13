@@ -1,13 +1,13 @@
 === Bogo ===
 Contributors: rocklobsterinc, takayukister, itpixelz
 Tags: multilingual, localization, language, locale, admin
-Requires at least: 7.2
-Tested up to: 7.2
-Stable tag: 3.9.2
-Requires PHP: 8.3
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://contactform7.com/donate/
+Stable tag: 3.9.2
+Requires PHP: 8.3
+Requires at least: 7.2
+Tested up to: 7.2
 
 A straight-forward multilingual plugin. No more double-digit custom DB tables or hidden HTML comments that could cause you headaches later on.
 
